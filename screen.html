@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AR User Screen</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: "Helvetica Neue", Arial, "Meiryo", sans-serif;
+      background: #0b1120;
+      color: #f8fafc;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+      gap: 12px;
+    }
+    .hud-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid #38bdf8;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+    }
+    .plan-btns {
+      display: flex;
+      gap: 6px;
+    }
+    .plan-btns button {
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid #475569;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .plan-btns button.active {
+      background: #0284c7;
+      border-color: #38bdf8;
+      color: #ffffff;
+    }
+    .viewport {
+      flex: 1;
+      position: relative;
+      background: linear-gradient(180deg, #1e293b 0%, #334155 55%, #1e293b 100%);
+      border: 2px solid #2dd4bf;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .furniture {
+      width: 180px;
+      height: 100px;
+      background: rgba(45, 212, 191, 0.35);
+      border: 2px solid #2dd4bf;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      transition: all 0.25s ease;
+    }
+    .hud-panel {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid #38bdf8;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 12px;
+      line-height: 1.7;
+      min-width: 170px;
+    }
+    .hud-panel h3 {
+      font-size: 12px;
+      color: #38bdf8;
+      margin-bottom: 4px;
+    }
+    .warn {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      background: rgba(13, 148, 136, 0.25);
+      border: 1px solid #2dd4bf;
+      color: #ccfbf1;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="hud-top">
+    <span>モード: AR配置プレビュー</span>
+    <div class="plan-btns">
+      <button class="active" onclick="switchPlan(this, 'デスク 120×60×70cm', '1.4m (接続可)', '0px')">案A: 広さ重視</button>
+      <button onclick="switchPlan(this, 'デスク 140×70×70cm', '2.3m (延長必要)', '40px')">案B: 作業重視</button>
+    </div>
+  </div>
+  <div class="viewport">
+    <div id="obj" class="furniture">
+      <span id="obj-name">デスク 120×60×70cm</span>
+      <span style="font-size:11px; color:#ccfbf1; margin-top:4px;">実物大表示 (1:1)</span>
+    </div>
+    <div class="hud-panel">
+      <h3>精密編集パネル</h3>
+      <div>対象: <span id="p-name">デスク</span></div>
+      <div>寸法: <span id="p-size">120×60×70cm</span></div>
+      <div>電源: <span id="p-power">1.4m (接続可)</span></div>
+      <div>通路幅: 95cm (OK)</div>
+    </div>
+    <div class="warn" id="p-status">ドア開閉余白・障害物衝突なし</div>
+  </div>
+  <script>
+    function switchPlan(btn, label, power, shift) {
+      document.querySelectorAll('.plan-btns button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('obj-name').textContent = label;
+      document.getElementById('p-size').textContent = label.replace('デスク ', '');
+      document.getElementById('p-power').textContent = power;
+      document.getElementById('obj').style.transform = `translateX(${shift})`;
+    }
+    
+  </script>
+</body>
+</html>
